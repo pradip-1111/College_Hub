@@ -64,19 +64,17 @@ export default function Register() {
 
             if (authError) throw authError
 
-            // 2. Create profile
+            // 2. Update profile (created by trigger)
             if (authData.user) {
                 const { error: profileError } = await supabase
                     .from('profiles')
-                    .insert([
-                        {
-                            id: authData.user.id,
-                            full_name: fullName,
-                            year_id: yearId ? parseInt(yearId) : null,
-                            branch_id: branchId ? parseInt(branchId) : null,
-                            role: 'student' // Default role
-                        }
-                    ])
+                    .update({
+                        full_name: fullName,
+                        year_id: yearId ? parseInt(yearId) : null,
+                        branch_id: branchId ? parseInt(branchId) : null,
+                        // role is already set by trigger
+                    })
+                    .eq('id', authData.user.id)
 
                 if (profileError) throw profileError
 
