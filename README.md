@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# College Student Platform
 
-## Getting Started
+A comprehensive web platform for engineering students to share and access study materials (Notes, Question Banks, Videos, etc.). Built with Next.js 16 and Supabase.
 
-First, run the development server:
+## Features
+- **Role-Based Access**: Separate dashboards for Students and Admins.
+- **Material Management**: Upload and categorize PDFs, PPTs, Videos, and Resume Templates.
+- **Search & Filter**: Filter materials by Year, Branch, Subject, and Exam Type.
+- **Google Authentication**: Secure login with Google OAuth.
+- **Dark Mode**: Fully responsive light/dark theme.
+- **Custom Subjects**: Students can add new subjects dynamically.
 
+## Prerequisites
+- [Node.js](https://nodejs.org/) (v18 or higher)
+- [npm](https://www.npmjs.com/) (usually comes with Node.js)
+- A [Supabase](https://supabase.com/) account
+
+## Installation
+
+1. **Clone the repository** (or download the source code):
+   ```bash
+   git clone <repository-url>
+   cd college-platform
+   ```
+
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
+
+## Configuration
+
+1. **Environment Variables**:
+   Create a file named `.env.local` in the root directory and add your Supabase credentials:
+   ```env
+   NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+   ```
+
+2. **Supabase Setup**:
+   You need to set up your Supabase database and storage. Run the following SQL scripts (found in the `supabase/` folder) in your Supabase SQL Editor in this order:
+   
+   - **`fix_google_auth.sql`**: Sets up the profiles table, triggers, and Google Auth policies.
+   - **`create_bucket.sql`**: Creates the storage bucket for materials.
+   - **`update_schema_for_upload.sql`**: Updates schema to support resume uploads and custom subjects.
+
+3. **Google OAuth**:
+   - Go to Supabase Dashboard > Authentication > Providers > Google.
+   - Enable it and add your Client ID and Secret (from Google Cloud Console).
+   - Add `http://localhost:3000/auth/callback` to the Redirect URLs.
+
+## Running Locally
+
+Start the development server:
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Building for Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+To create an optimized production build:
+```bash
+npm run build
+npm start
+```
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Project Structure
+- `/src/app`: Next.js App Router pages and layouts.
+- `/src/components`: Reusable UI components.
+- `/src/lib`: Utility functions (Supabase client).
+- `/supabase`: SQL scripts for database setup.
